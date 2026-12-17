@@ -1,0 +1,37 @@
+name: VRDesk
+options:
+  bundleIdPrefix: com.exemplo
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+targets:
+  VRDesk:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: www
+        type: folder
+        buildPhase: resources
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: VR Desk
+        UILaunchScreen: {}
+        UIStatusBarHidden: true
+        NSCameraUsageDescription: O VR Desk usa a câmera para o passthrough e para rastrear suas mãos.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.exemplo.vrdesk
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
